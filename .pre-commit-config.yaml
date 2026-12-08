@@ -45,13 +45,6 @@ repos:
     additional_dependencies: [numpy, pytest]
     files: "src"
 
-- repo: https://github.com/adamchainz/blacken-docs
-  rev: "1.21.0"
-  hooks:
-  - id: blacken-docs
-    additional_dependencies:
-    - black==26.12.0
-
 - repo: https://github.com/codespell-project/codespell
   rev: v2.4.3
   hooks:
@@ -66,4 +59,3 @@ repos:
     # Optionally add plugins
     additional_dependencies:
     - mdformat-gfm
-    - mdformat-black
