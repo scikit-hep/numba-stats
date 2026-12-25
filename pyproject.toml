@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "numba-stats"
 dynamic = ["version"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = ["numba>=0.53", "numpy>=1.20", "scipy>=1.5"]
 authors = [{ name = "Hans Dembinski", email = "hans.dembinski@gmail.com" }]
 maintainers = [
@@ -25,7 +25,6 @@ classifiers = [
     "Programming Language :: Python :: 3",
     'Programming Language :: Python :: 3',
     'Programming Language :: Python :: 3 :: Only',
-    'Programming Language :: Python :: 3.10',
     'Programming Language :: Python :: 3.11',
     'Programming Language :: Python :: 3.12',
     'Programming Language :: Python :: 3.13',
