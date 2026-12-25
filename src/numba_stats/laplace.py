@@ -22,7 +22,7 @@ _doc_par = """
 loc : float
     Location of the mode.
 scale : float
-    Standard deviation.
+    Scale parameter. The standard deviation is sqrt(2) * scale.
 """
 
 
