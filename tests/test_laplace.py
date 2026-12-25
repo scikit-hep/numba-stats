@@ -1,13 +1,23 @@
 import numpy as np
+import pytest
 import scipy.stats as sc
 
 from numba_stats import laplace
 
 
-def test_pdf():
+@pytest.mark.parametrize("scale", [0.5, 1, 2, 3])
+def test_logpdf(scale):
     x = np.linspace(-5, 5, 20)
-    got = laplace.pdf(x, 1, 2)
-    expected = sc.laplace.pdf(x, 1, 2)
+    got = laplace.logpdf(x, 1, scale)
+    expected = sc.laplace.logpdf(x, 1, scale)
+    np.testing.assert_allclose(got, expected)
+
+
+@pytest.mark.parametrize("scale", [0.5, 1, 2, 3])
+def test_pdf(scale):
+    x = np.linspace(-5, 5, 20)
+    got = laplace.pdf(x, 1, scale)
+    expected = sc.laplace.pdf(x, 1, scale)
     np.testing.assert_allclose(got, expected)
 
 
