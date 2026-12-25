@@ -40,9 +40,8 @@ def _ppf1(p: float) -> float:
 def _logpdf(x: np.ndarray, loc: float, scale: float) -> np.ndarray:
     z = _trans(x, loc, scale)
     r = np.empty_like(z)
-    c = np.log(2 * scale)
     for i in _prange(len(r)):
-        r[i] = -c - np.abs(z[i])
+        r[i] = -np.log(2 * scale) - np.abs(z[i])
     return r
 
 
