@@ -13,7 +13,7 @@ def get(name: str, signature: Any) -> Any:
     from scipy.special import cython_special
 
     # scipy-1.12 started to provide fused versions for some special functions
-    if name in {"betainc", "stdtr", "stdtrit", "chndtr", "chndtrix"}:
+    if name in {"betainc", "betaincc", "stdtr", "stdtrit", "chndtr", "chndtrix"}:
         fuse_name = f"__pyx_fuse_0{name}"
     else:
         fuse_name = f"__pyx_fuse_1{name}"
@@ -51,6 +51,10 @@ voigt_profile = get("voigt_profile", float64(float64, float64, float64))
 xlogy = get("xlogy", float64(float64, float64))
 xlog1py = get("xlog1py", float64(float64, float64))
 betainc = get("betainc", float64(float64, float64, float64))
+try:
+    betaincc = get("betaincc", float64(float64, float64, float64))
+except ValueError:  # SciPy < 1.11
+    betaincc = None
 hyp2f1 = get("hyp2f1", float64(float64, float64, float64, float64))
 chndtr = get("chndtr", float64(float64, float64, float64))
 chndtrix = get("chndtrix", float64(float64, float64, float64))

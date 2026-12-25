@@ -12,6 +12,7 @@ import numba as nb
 import numpy as np
 
 from ._special import betainc as _betainc
+from ._special import betaincc as _betaincc
 from ._special import xlog1py as _xlog1py
 from ._special import xlogy as _xlogy
 from ._util import _generate_wrappers, _jit, _prange, _seed
@@ -56,8 +57,16 @@ def _cdf(k: np.ndarray, n: np.ndarray, p: float) -> np.ndarray:
             r[i] = 1
         elif p == 1:
             r[i] = 0
+        elif _betaincc is not None:
+            # Subtracting betainc from one can erase the entire lower tail.
+            r[i] = _betaincc(k[i] + one, n[i] - k[i], p)
         else:
-            r[i] = 1 - _betainc(k[i] + one, n[i] - k[i], p)
+            # On older SciPy use symmetry only in the tail, since 1 - p
+            # can lose precision for small p and large n.
+            cdf = 1 - _betainc(k[i] + one, n[i] - k[i], p)
+            if cdf < np.sqrt(np.finfo(np.float64).eps):
+                cdf = _betainc(n[i] - k[i], k[i] + one, 1.0 - p)
+            r[i] = cdf
     return r
 
 
