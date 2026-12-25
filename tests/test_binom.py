@@ -31,6 +31,22 @@ def test_cdf(p):
     np.testing.assert_allclose(got, expected)
 
 
+@pytest.mark.parametrize("dtype", [np.float32, np.float64])
+def test_cdf_lower_tail(dtype):
+    k = np.array([0, 1, 2], dtype=dtype)
+    n = np.full_like(k, 100)
+    got = binom.cdf(k, n, dtype(0.5))
+    expected = sc.binom.cdf(k, n, 0.5)
+    np.testing.assert_allclose(got, expected, atol=0)
+
+
+def test_cdf_small_p():
+    k = np.array([0.0])
+    n = np.array([1e12])
+    p = 1e-12
+    np.testing.assert_allclose(binom.cdf(k, n, p), sc.binom.cdf(k, n, p))
+
+
 @pytest.mark.parametrize("n", np.arange(0, 10, 2))
 @pytest.mark.parametrize("p", np.linspace(0, 1, 5))
 def test_rvs(n, p):
