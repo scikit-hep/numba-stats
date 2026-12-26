@@ -67,6 +67,22 @@ def test_ppf():
     np.testing.assert_allclose(got, expected, atol=1e-14)
 
 
+@pytest.mark.parametrize("zmin,zmax", ((5, 7), (9, 12), (-7, -5), (-12, -9)))
+def test_tails(zmin, zmax):
+    mu = 2
+    sigma = 3
+    xmin = mu + sigma * zmin
+    xmax = mu + sigma * zmax
+    expected = sc.truncnorm(zmin, zmax, mu, sigma)
+    x = np.linspace(xmin, xmax, 10)[:-1]
+    np.testing.assert_allclose(truncnorm.pdf(x, xmin, xmax, mu, sigma), expected.pdf(x))
+    np.testing.assert_allclose(
+        truncnorm.cdf(x, xmin, xmax, mu, sigma), expected.cdf(x), atol=1e-14
+    )
+    p = np.linspace(0.1, 0.9, 9)
+    np.testing.assert_allclose(truncnorm.ppf(p, xmin, xmax, mu, sigma), expected.ppf(p))
+
+
 def test_rvs():
     xmin = 1
     xmax = 4
