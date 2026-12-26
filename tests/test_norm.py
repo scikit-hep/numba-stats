@@ -35,6 +35,13 @@ def test_cdf():
     assert_allclose(got, expected)
 
 
+def test_cdf_lower_tail():
+    x = np.linspace(-30, -5, 10)
+    got = norm.cdf(x, 0, 1)
+    expected = sc.norm.cdf(x)
+    assert_allclose(got, expected)
+
+
 def test_ppf():
     p = np.linspace(0, 1, 10)
     got = norm.ppf(p, 0, 1)
