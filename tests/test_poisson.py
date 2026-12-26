@@ -16,7 +16,7 @@ def test_pmf(mu):
 
 @pytest.mark.parametrize("mu", np.linspace(0, 3, 5))
 def test_cdf(mu):
-    k = np.arange(10)
+    k = np.arange(-5, 10)
     got = poisson.cdf(k, mu)
     expected = sc.poisson.cdf(k, mu)
     np.testing.assert_allclose(got, expected)
