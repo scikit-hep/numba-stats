@@ -32,7 +32,11 @@ def _logpdf(
     z = (x - loc) * scale2
     zmin = (xmin - loc) * scale2
     zmax = (xmax - loc) * scale2
-    scale *= _norm._cdf1(zmax) - _norm._cdf1(zmin)
+    if zmin > 0:
+        # use the lower tail, the cdf rounds to one in the upper tail
+        scale *= _norm._cdf1(-zmin) - _norm._cdf1(-zmax)
+    else:
+        scale *= _norm._cdf1(zmax) - _norm._cdf1(zmin)
     for i in _prange(len(z)):
         if zmin <= z[i] < zmax:
             z[i] = _norm._logpdf1(z[i]) - np.log(scale)
@@ -56,12 +60,14 @@ def _cdf(
     r = (x - loc) * scale
     zmin = (xmin - loc) * scale
     zmax = (xmax - loc) * scale
-    pmin = _norm._cdf1(zmin)
-    pmax = _norm._cdf1(zmax)
+    # use the lower tail, the cdf rounds to one in the upper tail
+    sign = type(scale)(-1 if zmin > 0 else 1)
+    pmin = _norm._cdf1(sign * zmin)
+    pmax = _norm._cdf1(sign * zmax)
     for i in _prange(len(r)):
         if zmin <= r[i]:
             if r[i] < zmax:
-                r[i] = (_norm._cdf1(r[i]) - pmin) / (pmax - pmin)
+                r[i] = (_norm._cdf1(sign * r[i]) - pmin) / (pmax - pmin)
             else:
                 r[i] = 1.0
         else:
@@ -76,11 +82,13 @@ def _ppf(
     scale2 = type(scale)(1) / scale
     zmin = (xmin - loc) * scale2
     zmax = (xmax - loc) * scale2
-    pmin = _norm._cdf1(zmin)
-    pmax = _norm._cdf1(zmax)
+    # use the lower tail, the cdf rounds to one in the upper tail
+    sign = type(scale)(-1 if zmin > 0 else 1)
+    pmin = _norm._cdf1(sign * zmin)
+    pmax = _norm._cdf1(sign * zmax)
     r = p * (pmax - pmin) + pmin
     for i in _prange(len(r)):
-        r[i] = _norm._ppf1(r[i])
+        r[i] = sign * _norm._ppf1(r[i])
     return scale * r + loc
 
 
